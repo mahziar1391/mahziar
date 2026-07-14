@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A professional Python web messenger with real-time chat and online user presence." />
+    <title>Python Web Messenger</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header>
+            <h1>Python Web Messenger</h1>
+            <p>Real-time web chat with live presence and message history.</p>
+        </header>
+
+        <main>
+            <section class="login-panel" id="loginPanel">
+                <h2>Join the chat</h2>
+                <p class="subtitle">Pick a display name and join the global room.</p>
+                <input type="text" id="usernameInput" placeholder="Username" autocomplete="off" />
+                <button id="joinBtn">Join now</button>
+            </section>
+
+            <div class="share-box" id="shareBox">
+                <p>Share this address over your network:</p>
+                <div class="share-row">
+                    <code id="shareUrl">Loading...</code>
+                    <button id="copyLinkBtn" type="button">Copy</button>
+                </div>
+            </div>
+
+            <section class="chat-panel hidden" id="chatPanel">
+                <div class="chat-header">
+                    <div>
+                        <h2 id="welcomeText"></h2>
+                        <p class="status-text"><span id="onlineCount">0</span> users online</p>
+                    </div>
+                    <button id="leaveBtn">Leave</button>
+                </div>
+
+                <div class="chat-grid">
+                    <div class="messages" id="messages"></div>
+                    <aside class="sidebar">
+                        <div class="sidebar-block">
+                            <h3>Online now</h3>
+                            <ul id="userList"></ul>
+                        </div>
+                        <div class="sidebar-block">
+                            <h3>Tips</h3>
+                            <p>Use a unique username. Messages are stored to stay available while the server runs.</p>
+                        </div>
+                    </aside>
+                </div>
+
+                <div class="typing-indicator hidden" id="typingIndicator"></div>
+
+                <form id="messageForm" class="message-form">
+                    <input type="text" id="messageInput" placeholder="Type your message..." autocomplete="off" />
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
